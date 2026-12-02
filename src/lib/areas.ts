@@ -70,7 +70,7 @@ export const areas: Area[] = [
         body: "North Santa Rosa sits close to Charles M. Schulz–Sonoma County Airport. We're FAA Part 107 certified and get airspace authorization before every flight that needs it, so you don't have to think about it.",
       },
     ],
-    featuredServices: ["listing-photography", "aerial-drone-photography", "twilight-photography", "matterport-3d-tours"],
+    featuredServices: ["listing-photography", "aerial-drone-photography", "twilight-photography", "3d-virtual-tours"],
     faqs: [
       {
         q: "Is there a travel fee in Santa Rosa?",

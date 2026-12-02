@@ -85,7 +85,7 @@ export const packages: Package[] = [
   {
     id: "reserve-3d",
     name: "Reserve 3D",
-    summary: "Everything in Reserve, plus a Matterport 3D walkthrough and floor plan.",
+    summary: "Everything in Reserve, plus a Matterport/Realsee 3D walkthrough and floor plan.",
     tiers: mainTiers(450, 700, 1000, 7500),
     includes: [...reserveIncludes, "matterport", "floor-plan"],
   },
@@ -99,7 +99,7 @@ export const packages: Package[] = [
   {
     id: "grand-reserve",
     name: "Grand Reserve",
-    summary: "The full kit. Everything in Reserve, plus aerial photos, a Matterport tour, and a floor plan.",
+    summary: "The full kit. Everything in Reserve, plus aerial photos, a Matterport/Realsee 3D tour, and a floor plan.",
     tiers: mainTiers(625, 875, 1175, 7500),
     includes: [...reserveIncludes, "aerial-photos", "matterport", "floor-plan"],
   },
@@ -114,7 +114,7 @@ export const addons: Addon[] = [
   { id: "vertical-video", name: "Vertical Social Video", category: "Video", summary: "A short vertical edit for Reels, TikTok, and Shorts.", tiers: flat(125) },
   { id: "cinematic-film", name: "Cinematic Photo Film", category: "Video", summary: "A motion video built from your photos.", tiers: flat(50) },
   { id: "slideshow", name: "Slideshow Video Tour", category: "Video", summary: "A simple slideshow for MLS and portals.", tiers: flat(30) },
-  { id: "matterport", name: "Matterport 3D Tour", category: "3D Tours & Floor Plans", summary: "3D walkthrough with dollhouse view. One year of hosting.", tiers: tourTiers },
+  { id: "matterport", name: "Matterport/Realsee 3D Tour", category: "3D Tours & Floor Plans", summary: "3D walkthrough with dollhouse view. One year of hosting.", tiers: tourTiers },
   { id: "zillow-3d", name: "Zillow 3D Home Tour", category: "3D Tours & Floor Plans", summary: "Zillow 3D tour with interactive floor plan, for Showcase listings.", tiers: tourTiers },
   {
     id: "floor-plan",

@@ -3,7 +3,7 @@ export const site = {
   shortName: "WCE",
   tagline: "Real estate photography, video, and 3D for Sonoma County.",
   description:
-    "Listing photography, cinematic video, aerials, Matterport, and Zillow 3D for agents in Santa Rosa, Healdsburg, Sebastopol, and west Sonoma County.",
+    "Listing photography, cinematic video, aerials, 3D tours, and Zillow 3D for agents in Santa Rosa, Healdsburg, Sebastopol, and west Sonoma County.",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.winecountryexposure.com",
   email: "info@winecountryexposure.com",
   phoneDisplay: "(707) 322-2233",

@@ -94,17 +94,39 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
                 </span>
               </div>
             </div>
-            <div className="relative aspect-[4/3] overflow-hidden rounded-lg bg-midnight">
-              <Image
-                src={service.hero.src}
-                alt={service.hero.alt}
-                fill
-                preload
-                sizes="(min-width: 1024px) 45vw, 100vw"
-                placeholder="blur"
-                className="object-cover"
-              />
-            </div>
+            {service.tourEmbed ? (
+              <div>
+                <div className="relative aspect-[4/3] overflow-hidden rounded-lg bg-midnight">
+                  <iframe
+                    src={service.tourEmbed.src}
+                    title={service.tourEmbed.title}
+                    allow="fullscreen; xr-spatial-tracking; gyroscope; accelerometer"
+                    allowFullScreen
+                    className="absolute inset-0 h-full w-full border-0"
+                  />
+                </div>
+                <a
+                  href={service.tourEmbed.src}
+                  target="_blank"
+                  rel="noopener"
+                  className="mt-3 inline-block text-sm font-semibold text-midnight underline underline-offset-4"
+                >
+                  Open the tour full screen
+                </a>
+              </div>
+            ) : (
+              <div className="relative aspect-[4/3] overflow-hidden rounded-lg bg-midnight">
+                <Image
+                  src={service.hero.src}
+                  alt={service.hero.alt}
+                  fill
+                  preload
+                  sizes="(min-width: 1024px) 45vw, 100vw"
+                  placeholder="blur"
+                  className="object-cover"
+                />
+              </div>
+            )}
           </div>
         </section>
 

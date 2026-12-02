@@ -12,7 +12,7 @@ import { site } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Real Estate Photography, Video & 3D Services",
   description:
-    "Listing photography, video, drone, twilight, Matterport and Zillow 3D tours, floor plans, and virtual staging for agents in central and west Sonoma County.",
+    "Listing photography, video, drone, twilight, Matterport/Realsee and Zillow 3D tours, floor plans, and virtual staging for agents in central and west Sonoma County.",
   alternates: { canonical: "/services" },
 };
 

@@ -11,7 +11,7 @@ const services: Service[] = [
   { name: "Photo + Video Package", slug: "real-estate-video", price: "From $255", photo: servicePhotos.photoVideo },
   { name: "Aerial Photo & Video", slug: "aerial-drone-photography", price: "From $175", photo: servicePhotos.aerial },
   { name: "Twilight Photography", slug: "twilight-photography", price: "From $250", photo: servicePhotos.twilight },
-  { name: "Matterport 3D Tour", slug: "matterport-3d-tours", price: "From $250", photo: servicePhotos.matterport },
+  { name: "3D Virtual Tour", slug: "3d-virtual-tours", price: "From $250", photo: servicePhotos.matterport },
   { name: "Zillow 3D Home Tour", slug: "zillow-3d-home-tours", price: "From $250", photo: servicePhotos.zillow },
   { name: "Floor Plans", slug: "floor-plans", price: "From $125" },
   { name: "Virtual Staging", slug: "virtual-staging", price: "$50 for 5 images", photo: servicePhotos.staging },
