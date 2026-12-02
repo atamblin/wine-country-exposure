@@ -1,124 +1,118 @@
 import type { StaticImageData } from "next/image";
+// Source files live in Dropbox "Photos - Homes/WCE - PHOTOS/<folder>". These are resized copies.
 import areaSantaRosaAerial from "@/assets/photos/area-santa-rosa-aerial.jpg";
 import areaSantaRosaDrone from "@/assets/photos/area-santa-rosa-drone.jpg";
-import areaSantaRosaHillside from "@/assets/photos/area-santa-rosa-hillside.jpg";
-import ab723StagedLivingRoom from "@/assets/photos/ab723-staged-living-room.jpg";
-import heroGreatRoom from "@/assets/photos/hero-great-room.jpg";
-import heroKitchenIsland from "@/assets/photos/hero-kitchen-island.jpg";
-import heroPoolOaks from "@/assets/photos/hero-pool-oaks.jpg";
-import heroTwilightFrontYard from "@/assets/photos/hero-twilight-front-yard.jpg";
-import introAerialVineyardEstate from "@/assets/photos/intro-aerial-vineyard-estate.jpg";
-import introFrontPorch from "@/assets/photos/intro-front-porch.jpg";
-import introKitchenSantaRosa from "@/assets/photos/intro-kitchen-santa-rosa.jpg";
-import introPoolHealdsburg from "@/assets/photos/intro-pool-healdsburg.jpg";
-import introVictorianDusk from "@/assets/photos/intro-victorian-dusk.jpg";
-import introWhiteLivingRoom from "@/assets/photos/intro-white-living-room.jpg";
-import serviceMatterport from "@/assets/photos/service-matterport.jpg";
+import bedroomCornerWindows from "@/assets/photos/bedroom-corner-windows.jpg";
+import bodegaBayAerial from "@/assets/photos/bodega-bay-aerial.jpg";
+import cloverdaleAerial from "@/assets/photos/cloverdale-aerial.jpg";
+import diningOceanView from "@/assets/photos/dining-ocean-view.jpg";
+import diningTableBlue from "@/assets/photos/dining-table-blue.jpg";
+import familyRoomKitchen from "@/assets/photos/family-room-kitchen.jpg";
+import farmVineyardAerial from "@/assets/photos/farm-vineyard-aerial.jpg";
+import floorPlanImg from "@/assets/photos/floor-plan.jpg";
+import guernevilleCabin from "@/assets/photos/guerneville-cabin.jpg";
+import guernevillePool from "@/assets/photos/guerneville-pool.jpg";
+import heroCoastTwilight from "@/assets/photos/hero-coast-twilight.jpg";
+import heroCoveredPatio from "@/assets/photos/hero-covered-patio.jpg";
+import heroForestvilleVineyard from "@/assets/photos/hero-forestville-vineyard.jpg";
+import heroPoolAerial from "@/assets/photos/hero-pool-aerial.jpg";
+import hillsLakeAerial from "@/assets/photos/hills-lake-aerial.jpg";
+import kitchenDiningBeams from "@/assets/photos/kitchen-dining-beams.jpg";
+import lakeHouseDock from "@/assets/photos/lake-house-dock.jpg";
+import livingRoomWindowSeat from "@/assets/photos/living-room-window-seat.jpg";
+import matterportDollhouse from "@/assets/photos/matterport-dollhouse.jpg";
+import oakmontAerialImg from "@/assets/photos/oakmont-aerial.jpg";
+import oceanViewGreatRoom from "@/assets/photos/ocean-view-great-room.jpg";
+import patioValleyView from "@/assets/photos/patio-valley-view.jpg";
+import primaryBedroomImg from "@/assets/photos/primary-bedroom.jpg";
+import rusticGreatRoom from "@/assets/photos/rustic-great-room.jpg";
+import santaRosaBackyardTwilight from "@/assets/photos/santa-rosa-backyard-twilight.jpg";
+import santaRosaHillsideViews from "@/assets/photos/santa-rosa-hillside-views.jpg";
+import santaRosaVineyardAerial from "@/assets/photos/santa-rosa-vineyard-aerial.jpg";
+import santaRosaHomeExterior from "@/assets/photos/santa-rosa-home-exterior.jpg";
 import serviceStaging from "@/assets/photos/service-staging.jpg";
-import serviceTwilight from "@/assets/photos/service-twilight.jpg";
-import serviceZillow from "@/assets/photos/service-zillow.jpg";
-import wallAerialGuerneville from "@/assets/photos/wall-aerial-guerneville.jpg";
-import wallAerialSantaRosa from "@/assets/photos/wall-aerial-santa-rosa.jpg";
-import wallAerialValley from "@/assets/photos/wall-aerial-valley.jpg";
-import wallAerialWindsor from "@/assets/photos/wall-aerial-windsor.jpg";
-import wallBackyard from "@/assets/photos/wall-backyard.jpg";
-import wallBathroom from "@/assets/photos/wall-bathroom.jpg";
-import wallBedroom from "@/assets/photos/wall-bedroom.jpg";
-import wallDeckView from "@/assets/photos/wall-deck-view.jpg";
-import wallDining from "@/assets/photos/wall-dining.jpg";
-import wallGreatRoom from "@/assets/photos/wall-great-room.jpg";
-import wallKitchenIsland from "@/assets/photos/wall-kitchen-island.jpg";
-import wallModernLivingHealdsburg from "@/assets/photos/wall-modern-living-healdsburg.jpg";
-import wallOpenLivingRoom from "@/assets/photos/wall-open-living-room.jpg";
-import wallOakmontTwilight from "@/assets/photos/wall-oakmont-twilight.jpg";
-import wallRohnertPark from "@/assets/photos/wall-rohnert-park.jpg";
-import wallSantaRosaExterior from "@/assets/photos/wall-santa-rosa-exterior.jpg";
-import wallSonomaKitchen from "@/assets/photos/wall-sonoma-kitchen.jpg";
-import wallStaircase from "@/assets/photos/wall-staircase.jpg";
-import wallSunnyLivingRoom from "@/assets/photos/wall-sunny-living-room.jpg";
-import wallTealKitchen from "@/assets/photos/wall-teal-kitchen.jpg";
-import wallVictorianGarden from "@/assets/photos/wall-victorian-garden.jpg";
-import wallWoodKitchen from "@/assets/photos/wall-wood-kitchen.jpg";
+import stoneBuildingGarden from "@/assets/photos/stone-building-garden.jpg";
+import vineyardEstateAerial from "@/assets/photos/vineyard-estate-aerial.jpg";
+import vineyardHillsAerial from "@/assets/photos/vineyard-hills-aerial.jpg";
+import vineyardWinterHouse from "@/assets/photos/vineyard-winter-house.jpg";
+import wineryVineyard from "@/assets/photos/winery-vineyard.jpg";
 
 export type Photo = { src: StaticImageData; alt: string };
 
-export const heroPhotos: Photo[] = [
-  { src: heroTwilightFrontYard, alt: "Single-story ranch home at twilight with lit windows and a landscaped front walk" },
-  { src: heroPoolOaks, alt: "Two-story home with a pool and brick patio under mature oaks" },
-  { src: introPoolHealdsburg, alt: "Modern Healdsburg home with a long lap pool and glass walls" },
-  { src: heroKitchenIsland, alt: "Kitchen with a navy island and a fiddle-leaf fig by the fireplace" },
-];
-
-export const introPhotos = {
-  main: { src: introAerialVineyardEstate, alt: "Aerial view of a wine country estate with a pool, surrounded by oaks and vineyards" },
-  top: { src: introWhiteLivingRoom, alt: "White living room with a fireplace and French doors to a porch" },
-  bottom: { src: wallBathroom, alt: "Spa bathroom with a freestanding tub" },
-} satisfies Record<string, Photo>;
-
 const p = (src: StaticImageData, alt: string): Photo => ({ src, alt });
 
-const santaRosaExterior = p(wallSantaRosaExterior, "Santa Rosa ranch home with a red door and a flowering maple");
-const deckView = p(wallDeckView, "Covered deck with outdoor seating and hillside views");
-const oakmontTwilight = p(wallOakmontTwilight, "Oakmont home at twilight among autumn trees");
-const aerialGuerneville = p(wallAerialGuerneville, "Aerial view of a home among redwoods near Guerneville");
-const victorianGarden = p(wallVictorianGarden, "Blue Victorian home with a front garden in Sonoma");
-const backyard = p(wallBackyard, "Backyard lawn with a patio dining set");
-const staircase = p(wallStaircase, "Entry with a black-and-white checkered floor and staircase");
-const sonomaKitchen = p(wallSonomaKitchen, "Sonoma kitchen with a dining table and garden views");
-const bedroom = p(wallBedroom, "Primary bedroom with a bay window");
-const aerialSantaRosa = p(wallAerialSantaRosa, "Aerial view of a Santa Rosa home with a tile roof");
-
-// Columns 1-2 show on phones, 1-3 on tablets, all five on desktop, so the newest work goes first.
-export const wallColumns: Photo[][] = [
-  [
-    aerialSantaRosa,
-    p(wallTealKitchen, "Kitchen with teal cabinets, a butcher-block island, and a pro range"),
-    p(wallOpenLivingRoom, "Open living room with a white sectional and sliding doors to the yard"),
-  ],
-  [
-    p(wallModernLivingHealdsburg, "Modern Healdsburg living room with floor-to-ceiling glass"),
-    oakmontTwilight,
-    p(wallWoodKitchen, "Kitchen with wood cabinets, white counters, and pendant lights"),
-  ],
-  [
-    p(wallSunnyLivingRoom, "Sunny living room with a rustic coffee table and woven wall art"),
-    santaRosaExterior,
-    bedroom,
-  ],
-  [deckView, sonomaKitchen, victorianGarden],
-  [staircase, aerialGuerneville, backyard],
-];
-
-// Photos that left the homepage but still appear in service page galleries.
-export const morePhotos: Photo[] = [
-  p(introFrontPorch, "Wraparound front porch with red chairs overlooking the hills"),
-  p(introKitchenSantaRosa, "White Santa Rosa kitchen with a large island"),
-  p(introVictorianDusk, "Blue Victorian home in Sonoma at dusk"),
-  p(wallDining, "Dining room with a chandelier and garden windows"),
-  p(wallKitchenIsland, "Kitchen with wood cabinets and a breakfast bar"),
-  p(wallGreatRoom, "Great room with vaulted beams and a wall of windows"),
-  p(wallRohnertPark, "Rohnert Park home exterior with a two-car garage"),
-];
-
-export const serviceAreaPhoto: Photo = {
-  src: wallAerialWindsor,
-  alt: "Aerial view of a Windsor home and its neighborhood",
-};
-
-export const servicePhotos = {
-  photography: { src: heroGreatRoom, alt: "Great room with a stone fireplace, a wood-plank ceiling, and a teal kitchen" },
-  photoVideo: { src: wallGreatRoom, alt: "Great room with vaulted beams and a wall of windows" },
-  aerial: { src: wallAerialValley, alt: "Aerial view over oak woodland and vineyards in Sonoma County" },
-  twilight: { src: serviceTwilight, alt: "Rohnert Park home at twilight" },
-  matterport: { src: serviceMatterport, alt: "Open kitchen with an island" },
-  zillow: { src: serviceZillow, alt: "Kitchen and dining area" },
-  staging: { src: serviceStaging, alt: "Before and after: an empty great room and the same room virtually staged" },
+// Every photo the site uses, by name. Pages pick from here.
+export const photos = {
+  coastTwilight: p(heroCoastTwilight, "Oceanfront cliffs and homes glowing at dusk"),
+  poolAerial: p(heroPoolAerial, "Aerial view of a pool and lodge among oak-covered hills"),
+  forestvilleVineyard: p(heroForestvilleVineyard, "Aerial view of vineyards and forest near Forestville at golden hour"),
+  coveredPatio: p(heroCoveredPatio, "Covered patio with lounge seating overlooking a pool deck"),
+  vineyardEstate: p(vineyardEstateAerial, "Aerial view of a vineyard estate with a pool, surrounded by oaks"),
+  oceanViewGreatRoom: p(oceanViewGreatRoom, "Great room with a dining table, fireplace, and ocean-view windows"),
+  primaryBedroom: p(primaryBedroomImg, "Primary bedroom with a tray ceiling and an iron bed"),
+  familyRoomKitchen: p(familyRoomKitchen, "Family room with a white sectional open to the kitchen"),
+  rusticGreatRoom: p(rusticGreatRoom, "Great room with reclaimed wood walls, a long dining table, and a kitchen"),
+  hillsLake: p(hillsLakeAerial, "Aerial view over green hills, pastures, and a lake"),
+  backyardTwilight: p(santaRosaBackyardTwilight, "Santa Rosa home at twilight with a lit patio, fire pit, and garden"),
+  matterportDollhouse: p(matterportDollhouse, "Matterport dollhouse view of a home's floor plan in 3D"),
+  kitchenDiningBeams: p(kitchenDiningBeams, "Kitchen and dining area with a wood beam and white oak floors"),
+  oakmontAerial: p(oakmontAerialImg, "Aerial view of Oakmont in Santa Rosa with the Mayacamas Mountains beyond"),
+  santaRosaVineyard: p(santaRosaVineyardAerial, "Aerial view of vineyards, farmland, and oaks on the edge of Santa Rosa"),
+  santaRosaHillsideViews: p(santaRosaHillsideViews, "Aerial view of Santa Rosa hillside homes looking toward the Mayacamas Mountains"),
+  livingWindowSeat: p(livingRoomWindowSeat, "Living room with a built-in window seat and a tiled fireplace"),
+  santaRosaExterior: p(santaRosaHomeExterior, "Santa Rosa home with a long driveway, mature oaks, and drought-tolerant garden"),
+  diningTableBlue: p(diningTableBlue, "Farmhouse dining table set with blue plates and velvet chairs"),
+  farmVineyard: p(farmVineyardAerial, "Aerial view of a farm and vineyard beside a country highway"),
+  patioValleyView: p(patioValleyView, "Stone patio with two lounge chairs overlooking a valley"),
+  bedroomCornerWindows: p(bedroomCornerWindows, "Bedroom with corner windows looking out to trees"),
+  lakeHouseDock: p(lakeHouseDock, "Lake house with a private dock at dusk"),
+  stoneBuilding: p(stoneBuildingGarden, "Stone building with a gravel courtyard and flower garden under oaks"),
+  vineyardHills: p(vineyardHillsAerial, "Aerial view of a vineyard among wooded hills and ponds"),
+  guernevilleCabin: p(guernevilleCabin, "Aerial view of a cabin and deck among redwoods near Guerneville"),
+  vineyardWinter: p(vineyardWinterHouse, "Farmhouse behind winter vines with mountains beyond"),
+  guernevillePool: p(guernevillePool, "Pool and patio of a Guerneville resort under redwoods"),
+  bodegaBay: p(bodegaBayAerial, "Aerial view of Bodega Bay homes and the coastline"),
+  wineryVineyard: p(wineryVineyard, "Winery buildings behind vineyard rows and green hills"),
+  cloverdale: p(cloverdaleAerial, "Aerial view of a Cloverdale neighborhood in autumn color"),
+  diningOceanView: p(diningOceanView, "Dining area with a wood table and floor-to-ceiling ocean-view windows"),
+  floorPlan: p(floorPlanImg, "First-floor plan with room names and measurements"),
+  staging: p(serviceStaging, "Before and after: an empty great room and the same room virtually staged"),
 } satisfies Record<string, Photo>;
 
-// The AB 723 note on the homepage shows a staged room.
-export const ab723Photo: Photo = { src: ab723StagedLivingRoom, alt: "Furnished living room" };
+export const heroPhotos: Photo[] = [photos.coastTwilight, photos.poolAerial, photos.forestvilleVineyard, photos.coveredPatio];
 
-// Hero photos for /areas/[city] pages (source files: Dropbox "City Photos/<Town>").
+export const introPhotos = {
+  main: photos.vineyardEstate,
+  top: photos.oceanViewGreatRoom,
+  bottom: photos.primaryBedroom,
+} satisfies Record<string, Photo>;
+
+// Columns 1-2 show on phones, 1-3 on tablets, all five on desktop, so the strongest work goes first.
+// No photo here repeats elsewhere on the homepage.
+export const wallColumns: Photo[][] = [
+  [photos.santaRosaExterior, photos.diningTableBlue, photos.farmVineyard],
+  [photos.patioValleyView, photos.lakeHouseDock, photos.bedroomCornerWindows],
+  [photos.stoneBuilding, photos.diningOceanView, photos.vineyardHills],
+  [photos.guernevilleCabin, photos.vineyardWinter, photos.bodegaBay],
+  [photos.guernevillePool, photos.wineryVineyard, photos.cloverdale],
+];
+
+export const serviceAreaPhoto: Photo = photos.santaRosaVineyard;
+
+export const servicePhotos = {
+  photography: photos.familyRoomKitchen,
+  photoVideo: photos.rusticGreatRoom,
+  aerial: photos.hillsLake,
+  twilight: photos.backyardTwilight,
+  matterport: photos.matterportDollhouse,
+  zillow: photos.kitchenDiningBeams,
+  staging: photos.staging,
+} satisfies Record<string, Photo>;
+
+// The AB 723 note on the homepage shows a furnished room.
+export const ab723Photo: Photo = photos.livingWindowSeat;
+
+// Photos for /areas/[city] pages (source files: Dropbox "WCE - PHOTOS/CITY PHOTOS/<Town>").
 export const areaPhotos = {
   santaRosa: {
     src: areaSantaRosaAerial,
@@ -127,9 +121,5 @@ export const areaPhotos = {
   santaRosaDrone: {
     src: areaSantaRosaDrone,
     alt: "Drone view over central Santa Rosa and Highway 101 toward the Mayacamas foothills",
-  },
-  santaRosaHillside: {
-    src: areaSantaRosaHillside,
-    alt: "Aerial view of a new Santa Rosa hillside home with green hills and a winding road",
   },
 } satisfies Record<string, Photo>;
