@@ -1,15 +1,9 @@
 import { addons, packages, type AddonId } from "@/lib/pricing";
-import { servicePhotos, wallColumns, introPhotos, morePhotos, serviceAreaPhoto, type Photo } from "@/lib/photos";
+import { photos, servicePhotos, type Photo } from "@/lib/photos";
 
 // Content for /services and /services/[slug]. Prices are never typed here: each page lists the
 // Aryeo products it sells (from pricing.ts), so a price change in pricing.ts updates every page.
 
-const library = [...wallColumns.flat(), ...Object.values(introPhotos), ...morePhotos];
-const photo = (alt: string) => {
-  const found = library.find((p) => p.alt === alt);
-  if (!found) throw new Error(`No photo with alt "${alt}"`);
-  return found;
-};
 
 export type ServiceFaq = { q: string; a: string };
 
@@ -57,10 +51,9 @@ export const services: Service[] = [
     ],
     hero: servicePhotos.photography,
     gallery: [
-      photo("Great room with vaulted beams and a wall of windows"),
-      photo("White Santa Rosa kitchen with a large island"),
-      photo("Spa bathroom with a freestanding tub"),
-      photo("Santa Rosa ranch home with a red door and a flowering maple"),
+      photos.oceanViewGreatRoom,
+      photos.primaryBedroom,
+      photos.santaRosaExterior,
     ],
     includes: [
       "Interior and exterior photography, edited for natural color and straight verticals",
@@ -102,10 +95,9 @@ export const services: Service[] = [
     ],
     hero: servicePhotos.photoVideo,
     gallery: [
-      photo("Covered deck with outdoor seating and hillside views"),
-      photo("Sonoma kitchen with a dining table and garden views"),
-      photo("Backyard lawn with a patio dining set"),
-      photo("Entry with a black-and-white checkered floor and staircase"),
+      photos.patioValleyView,
+      photos.kitchenDiningBeams,
+      photos.stoneBuilding,
     ],
     includes: [
       "Edited video ready for the MLS, YouTube, social, and your website",
@@ -143,9 +135,9 @@ export const services: Service[] = [
     ],
     hero: servicePhotos.aerial,
     gallery: [
-      photo("Aerial view of a home among redwoods near Guerneville"),
-      photo("Aerial view of a Santa Rosa home with a tile roof"),
-      serviceAreaPhoto,
+      photos.vineyardEstate,
+      photos.bodegaBay,
+      photos.oakmontAerial,
     ],
     includes: [
       "15 to 20 finished aerial stills showing the home, lot, outbuildings, and approach",
@@ -183,8 +175,8 @@ export const services: Service[] = [
     ],
     hero: servicePhotos.twilight,
     gallery: [
-      photo("Oakmont home at twilight among autumn trees"),
-      photo("Blue Victorian home in Sonoma at dusk"),
+      photos.coastTwilight,
+      photos.lakeHouseDock,
     ],
     includes: [
       "A dedicated visit timed to local sunset",
@@ -222,9 +214,9 @@ export const services: Service[] = [
     ],
     hero: servicePhotos.matterport,
     gallery: [
-      photo("Kitchen with wood cabinets and a breakfast bar"),
-      photo("Dining room with a chandelier and garden windows"),
-      photo("Primary bedroom with a bay window"),
+      photos.diningTableBlue,
+      photos.bedroomCornerWindows,
+      photos.livingWindowSeat,
     ],
     includes: [
       "A full 3D walkthrough with dollhouse and floor plan views",
@@ -262,8 +254,8 @@ export const services: Service[] = [
     ],
     hero: servicePhotos.zillow,
     gallery: [
-      photo("Sonoma kitchen with a dining table and garden views"),
-      photo("Great room with vaulted beams and a wall of windows"),
+      photos.familyRoomKitchen,
+      photos.diningOceanView,
     ],
     includes: [
       "A Zillow 3D Home tour published to your Zillow listing",
@@ -299,7 +291,7 @@ export const services: Service[] = [
       "After photos, the floor plan is one of the most-viewed parts of a listing. It answers the questions photos can't: how the rooms connect, where the bedrooms are, and whether the furniture will fit.",
       "We measure on site during your photo shoot and deliver a clean, branded plan ready for the MLS, flyers, and your property page.",
     ],
-    hero: photo("Entry with a black-and-white checkered floor and staircase"),
+    hero: photos.floorPlan,
     gallery: [],
     includes: [
       "Measured on site during your photo shoot",

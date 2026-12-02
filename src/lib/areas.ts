@@ -1,16 +1,10 @@
-import { areaPhotos, introPhotos, morePhotos, servicePhotos, wallColumns, type Photo } from "@/lib/photos";
+import { areaPhotos, photos, type Photo } from "@/lib/photos";
 import type { ServiceFaq } from "@/lib/services";
 
 // Content for /areas/[city]. Add a town by adding an entry here; the page, sitemap, footer link,
 // and structured data all follow. Write each one from local knowledge: Google rewards pages that
 // say something specific about the town, and ignores ones that only swap the name.
 
-const library = [...wallColumns.flat(), ...Object.values(introPhotos), ...morePhotos, ...Object.values(servicePhotos)];
-const photo = (alt: string) => {
-  const found = library.find((p) => p.alt === alt);
-  if (!found) throw new Error(`No photo with alt "${alt}"`);
-  return found;
-};
 
 export type Area = {
   slug: string;
@@ -47,8 +41,8 @@ export const areas: Area[] = [
     ],
     hero: areaPhotos.santaRosa,
     gallery: [
-      areaPhotos.santaRosaHillside,
-      photo("White Santa Rosa kitchen with a large island"),
+      photos.santaRosaHillsideViews,
+      photos.kitchenDiningBeams,
       areaPhotos.santaRosaDrone,
     ],
     neighborhoods: [
