@@ -21,6 +21,8 @@ export type Service = {
   headline: [string, string];
   intro: string[];
   hero: Photo;
+  /** A live 3D tour shown in place of the hero photo. */
+  tourEmbed?: { src: string; title: string };
   gallery: Photo[];
   /** What the agent receives. */
   includes: string[];
@@ -117,7 +119,7 @@ export const services: Service[] = [
         a: "Only for the Agent Walkthrough, where you're on camera. For everything else, we just need access to the home.",
       },
     ],
-    related: ["aerial-drone-photography", "listing-photography", "matterport-3d-tours"],
+    related: ["aerial-drone-photography", "listing-photography", "3d-virtual-tours"],
   },
   {
     slug: "aerial-drone-photography",
@@ -199,28 +201,30 @@ export const services: Service[] = [
     related: ["listing-photography", "aerial-drone-photography", "virtual-staging"],
   },
   {
-    slug: "matterport-3d-tours",
+    slug: "3d-virtual-tours",
     primary: { addon: "matterport" },
-    name: "Matterport 3D Tours",
-    shortName: "Matterport",
-    metaTitle: "Matterport 3D Tours in Sonoma County",
+    name: "3D Virtual Tours",
+    shortName: "3D Tours",
+    metaTitle: "3D Virtual Tours for Real Estate, Sonoma County",
     metaDescription:
-      "Matterport 3D walkthroughs with dollhouse view and floor plan for Sonoma County listings. From $250, including one year of hosting.",
+      "Matterport/Realsee 3D virtual tours for Sonoma County listings: walk through every room, see the 3D model and floor plan, and share one link everywhere.",
     tagline: "Walk the home from anywhere, room by room.",
-    headline: ["Matterport tours buyers", "can walk through"],
+    headline: ["3D tours buyers", "can walk through"],
     intro: [
-      "A Matterport tour lets buyers move through the home at their own pace, check how rooms connect, and come back to it as often as they like. Out-of-area buyers can shortlist a home before they ever drive up.",
-      "Every tour includes the dollhouse view and a floor plan view, and it's ready to link from the MLS, your website, and social.",
+      "We shoot 3D tours with Matterport and Realsee. Buyers move through the home at their own pace, check how rooms connect, and come back to it as often as they like. Out-of-area buyers can shortlist a home before they ever drive up.",
+      "Try the Realsee tour here: click and drag to look around, and tap a spot on the floor to walk there. Every tour is ready to link from the MLS, your website, and social.",
     ],
     hero: servicePhotos.matterport,
+    tourEmbed: { src: "https://realsee.ai/XN33E77R", title: "Realsee 3D tour of a home" },
     gallery: [
       photos.diningTableBlue,
       photos.bedroomCornerWindows,
       photos.livingWindowSeat,
     ],
     includes: [
-      "A full 3D walkthrough with dollhouse and floor plan views",
+      "A full 3D walkthrough of the home, with 3D model and floor plan views",
       "Branded and unbranded links for your website and the MLS",
+      "Works on phones, tablets, and computers, with nothing to download",
       "One year of hosting, then $25 per year to keep the tour live",
       "Priced by square footage, in 500 sq ft steps above 3,000",
     ],
@@ -228,12 +232,12 @@ export const services: Service[] = [
     packageIds: ["reserve-3d", "grand-reserve"],
     faqs: [
       {
-        q: "Matterport or Zillow 3D Home?",
-        a: "Matterport is the most widely recognized 3D tour and works on any site. Zillow 3D Home is built for Zillow and is required for Zillow Showcase. If the listing is going to Showcase, choose Zillow.",
+        q: "Matterport or Realsee?",
+        a: "Both give buyers a smooth walkthrough that works on any site, and the price is the same. We pick the best fit for the home. If your brokerage or seller asks for Matterport by name, just let us know when you book.",
       },
       {
-        q: "What happens after the first year?",
-        a: "The tour stays live for a year. If the listing is still active, hosting is $25 per year after that.",
+        q: "Matterport/Realsee or Zillow 3D Home?",
+        a: "A Matterport/Realsee tour works anywhere you can share a link. Zillow 3D Home is built for Zillow and is required for Zillow Showcase. If the listing is going to Showcase, choose Zillow.",
       },
     ],
     related: ["zillow-3d-home-tours", "floor-plans", "listing-photography"],
@@ -272,10 +276,10 @@ export const services: Service[] = [
       },
       {
         q: "Can I use the Zillow tour on other sites?",
-        a: "It's designed for Zillow. If you want a tour that works everywhere, a Matterport tour is the better fit.",
+        a: "It's designed for Zillow. If you want a tour that works everywhere, a Matterport/Realsee 3D tour is the better fit.",
       },
     ],
-    related: ["matterport-3d-tours", "floor-plans", "listing-photography"],
+    related: ["3d-virtual-tours", "floor-plans", "listing-photography"],
   },
   {
     slug: "floor-plans",
@@ -307,7 +311,7 @@ export const services: Service[] = [
         a: "They're carefully measured and accurate for marketing, but they aren't a survey or appraisal. Square footage on a floor plan shouldn't be used in place of official records.",
       },
     ],
-    related: ["matterport-3d-tours", "zillow-3d-home-tours", "listing-photography"],
+    related: ["3d-virtual-tours", "zillow-3d-home-tours", "listing-photography"],
   },
   {
     slug: "virtual-staging",

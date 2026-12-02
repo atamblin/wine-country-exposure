@@ -111,7 +111,7 @@ export default function PrivacyPage() {
             privacy and security commitments: Aryeo (booking, invoicing, and media delivery), Stripe
             (payments), Google Workspace (email and files), Google Analytics (website statistics), Vercel (website
             hosting), and, when your order
-            includes them, Matterport and Zillow (3D tours and floor plans) and editing services.
+            includes them, Matterport, Realsee, and Zillow (3D tours and floor plans) and editing services.
           </li>
           <li>
             <strong>The public, when you publish.</strong> Property pages, tours, and media are meant to be

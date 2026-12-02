@@ -29,7 +29,7 @@ export const faqGroups: FaqGroup[] = [
       },
       {
         q: "Which package should I choose?",
-        a: "Estate covers most listings. Reserve adds video and a twilight hero shot for listings that need to stand out on social. Blank Canvas is built for vacant homes, with virtual staging and a floor plan. Reserve 3D and Reserve Showcase add a Matterport or Zillow 3D tour, and Grand Reserve is the full kit with aerials.",
+        a: "Estate covers most listings. Reserve adds video and a twilight hero shot for listings that need to stand out on social. Blank Canvas is built for vacant homes, with virtual staging and a floor plan. Reserve 3D and Reserve Showcase add a Matterport/Realsee or Zillow 3D tour, and Grand Reserve is the full kit with aerials.",
       },
       {
         q: "Are floor plans included?",

@@ -150,8 +150,9 @@ export default function TermsPage() {
             errors, such as new edits or extra virtual staging, may be billed separately.
           </li>
           <li>
-            Matterport tours include one year of hosting. After that, hosting renews at $25 per year, or we
-            can archive the tour or transfer it to your own Matterport account.
+            Matterport/Realsee 3D tours include one year of hosting. After that, hosting renews at $25 per
+            year, or we can archive the tour. Matterport tours can also be transferred to your own Matterport
+            account.
           </li>
           <li>
             Zillow 3D tours and floor plans are hosted by Zillow under Zillow&apos;s own terms.
@@ -214,7 +215,7 @@ export default function TermsPage() {
         </p>
         <p>
           Our site links to services run by others, including Aryeo (booking and delivery), Stripe
-          (payment), Matterport, and Zillow. Those services have their own terms and privacy policies, and
+          (payment), Matterport, Realsee, and Zillow. Those services have their own terms and privacy policies, and
           we aren&apos;t responsible for how they operate.
         </p>
       </LegalSection>
