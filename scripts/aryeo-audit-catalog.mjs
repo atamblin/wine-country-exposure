@@ -81,7 +81,7 @@ const expected = {
       ["7,501 - 12,000 Sq. Ft.", 225, 60],
     ],
   },
-  "Matterport 3D Tour": { type: "ADDON", variants: ramp3d },
+  "Matterport/Realsee 3D Tour": { type: "ADDON", variants: ramp3d },
   "Zillow 3D Home Tour": { type: "ADDON", variants: ramp3d },
 };
 
