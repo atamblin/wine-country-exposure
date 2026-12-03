@@ -55,7 +55,7 @@ most of the words are generic to the industry anyway.
 | Virtual Staging 5 Pack | Virtual Staging — 5 Images | Generic, keep |
 | Virtual Twilight | Virtual Twilight — Per Image | Generic, keep |
 | Floor Plan | Floor Plan | Generic, keep |
-| Matterport Pro | Matterport 3D Tour | Matterport's own trademark, use it |
+| Matterport Pro | Matterport/Realsee 3D Tour | Renamed in Aryeo Dec 2026 (we shoot either) |
 | Zillow 3D Home | Zillow 3D Home Tour | Zillow's own program name, use it |
 
 ## Main products
@@ -222,7 +222,7 @@ Serviceable: yes. Qty limit 1. Durations are **[ours]** — F8's weren't exposed
 F8's third variant is labelled 5,001–7,500 but its max is actually 10,000, overlapping the next
 one. Use 7,500 as written above.
 
-### Matterport 3D Tour
+### Matterport/Realsee 3D Tour
 
 Serviceable: yes. Qty limit 1.
 
@@ -263,7 +263,7 @@ views. Hosted for one year; renewals are $25 per year after that.
 
 ### Zillow 3D Home Tour
 
-Serviceable: yes. Qty limit 1. **Identical pricing and durations to Matterport 3D Tour above** —
+Serviceable: yes. Qty limit 1. **Identical pricing and durations to Matterport/Realsee 3D Tour above** —
 copy that table verbatim.
 
 Description: An interactive Zillow 3D Home tour with an interactive floor plan, published directly
@@ -279,7 +279,7 @@ Marketing 4 — all 15 add-ons placed, none in two categories.
 | --- | --- |
 | Photography | Aerial Photography, Twilight Photography |
 | Video | Signature Listing Film, Agent Walkthrough Video, Aerial Video Tour, Vertical Social Video, Cinematic Photo Film, Slideshow Video Tour |
-| 3D Tours & Floor Plans | Matterport 3D Tour, Zillow 3D Home Tour, Floor Plan |
+| 3D Tours & Floor Plans | Matterport/Realsee 3D Tour, Zillow 3D Home Tour, Floor Plan |
 | Listing Marketing | Virtual Staging — 5 Images, Virtual Twilight — Per Image, Custom Property Domain, AI Listing Description |
 
 Order them as above if the dashboard lets you sort. It runs most-expensive to least, which puts the
