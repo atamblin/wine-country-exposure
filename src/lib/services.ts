@@ -257,6 +257,7 @@ export const services: Service[] = [
       "We capture the tour during the same visit as your photos, so there's no extra appointment for the seller.",
     ],
     hero: servicePhotos.zillow,
+    tourEmbed: { src: "https://realsee.ai/2VPPRMMN", title: "3D tour of a home" },
     gallery: [
       photos.familyRoomKitchen,
       photos.diningOceanView,
