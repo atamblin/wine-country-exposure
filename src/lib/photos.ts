@@ -16,6 +16,7 @@ import heroCoastTwilight from "@/assets/photos/hero-coast-twilight.jpg";
 import heroCoveredPatio from "@/assets/photos/hero-covered-patio.jpg";
 import heroForestvilleVineyard from "@/assets/photos/hero-forestville-vineyard.jpg";
 import heroPoolAerial from "@/assets/photos/hero-pool-aerial.jpg";
+import heroSantaRosaTwilight from "@/assets/photos/hero-santa-rosa-twilight.jpg";
 import hillsLakeAerial from "@/assets/photos/hills-lake-aerial.jpg";
 import kitchenDiningBeams from "@/assets/photos/kitchen-dining-beams.jpg";
 import lakeHouseDock from "@/assets/photos/lake-house-dock.jpg";
@@ -46,6 +47,7 @@ export const photos = {
   coastTwilight: p(heroCoastTwilight, "Oceanfront cliffs and homes glowing at dusk"),
   poolAerial: p(heroPoolAerial, "Aerial view of a pool and lodge among oak-covered hills"),
   forestvilleVineyard: p(heroForestvilleVineyard, "Aerial view of vineyards and forest near Forestville at golden hour"),
+  santaRosaTwilight: p(heroSantaRosaTwilight, "Aerial view of a Santa Rosa home at twilight with a lit pergola, fire pit, and vineyard"),
   coveredPatio: p(heroCoveredPatio, "Covered patio with lounge seating overlooking a pool deck"),
   vineyardEstate: p(vineyardEstateAerial, "Aerial view of a vineyard estate with a pool, surrounded by oaks"),
   oceanViewGreatRoom: p(oceanViewGreatRoom, "Great room with a dining table, fireplace, and ocean-view windows"),
@@ -79,7 +81,13 @@ export const photos = {
   staging: p(serviceStaging, "Before and after: an empty great room and the same room virtually staged"),
 } satisfies Record<string, Photo>;
 
-export const heroPhotos: Photo[] = [photos.coastTwilight, photos.poolAerial, photos.forestvilleVineyard, photos.coveredPatio];
+export const heroPhotos: Photo[] = [
+  photos.coastTwilight,
+  photos.santaRosaTwilight,
+  photos.poolAerial,
+  photos.forestvilleVineyard,
+  photos.coveredPatio,
+];
 
 export const introPhotos = {
   main: photos.vineyardEstate,
