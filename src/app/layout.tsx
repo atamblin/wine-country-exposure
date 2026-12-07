@@ -19,7 +19,7 @@ const newsreader = Newsreader({
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: `${site.name} — Sonoma County real estate media`,
+    default: `${site.name} — Sonoma County real estate photography`,
     template: `%s — ${site.name}`,
   },
   description: site.description,
@@ -28,12 +28,12 @@ export const metadata: Metadata = {
     type: "website",
     siteName: site.name,
     locale: "en_US",
-    title: `${site.name} — Sonoma County real estate media`,
+    title: `${site.name} — Sonoma County real estate photography`,
     description: site.description,
   },
   twitter: {
     card: "summary_large_image",
-    title: `${site.name} — Sonoma County real estate media`,
+    title: `${site.name} — Sonoma County real estate photography`,
     description: site.description,
   },
 };

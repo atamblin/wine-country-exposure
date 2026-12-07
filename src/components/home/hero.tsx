@@ -40,16 +40,16 @@ export function Hero() {
       />
 
       <div className="relative z-10 mx-auto max-w-4xl px-5 py-24 text-center [text-shadow:0_1px_14px_rgba(10,22,30,0.55)] sm:px-8">
+        {/* The small line is the page's main heading so Google reads the service and the place;
+            the big line is the slogan. */}
+        <h1 className="text-[13px] font-semibold tracking-[0.28em] text-lime uppercase">
+          Sonoma County real estate photography
+        </h1>
         <p
-          className="text-[13px] font-semibold tracking-[0.28em] text-lime uppercase"
-        >
-          Central &amp; west Sonoma County
-        </p>
-        <h1
           className="mt-6 font-serif text-5xl leading-[1.05] font-light tracking-tight sm:text-7xl lg:text-[5.5rem]"
         >
           Wine country listings, <em className="font-light italic">shot to sell.</em>
-        </h1>
+        </p>
         <p
           className="mx-auto mt-7 max-w-xl text-base leading-8 text-white/85 sm:text-lg"
         >

@@ -27,6 +27,7 @@ type SiteHeaderProps = {
 
 export function SiteHeader({ overlay = false }: SiteHeaderProps) {
   const [scrolled, setScrolled] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
     if (!overlay) return;
@@ -36,7 +37,18 @@ export function SiteHeader({ overlay = false }: SiteHeaderProps) {
     return () => window.removeEventListener("scroll", update);
   }, [overlay]);
 
-  const clear = overlay && !scrolled;
+  // Phone/tablet menu: close with the Escape key.
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setMenuOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [menuOpen]);
+
+  // The header turns solid while the menu is open so the menu reads cleanly over the photo.
+  const clear = overlay && !scrolled && !menuOpen;
 
   return (
     <header
@@ -91,8 +103,56 @@ export function SiteHeader({ overlay = false }: SiteHeaderProps) {
             </ButtonLink>
           </span>
           <ButtonLink href={site.bookUrl} newTab>Book a Shoot</ButtonLink>
+          <button
+            type="button"
+            onClick={() => setMenuOpen((open) => !open)}
+            aria-expanded={menuOpen}
+            aria-controls="site-menu"
+            aria-label={menuOpen ? "Close menu" : "Open menu"}
+            className={`-mr-2 inline-flex size-10 items-center justify-center rounded-md transition-colors duration-300 lg:hidden ${
+              clear ? "text-white hover:bg-white/10" : "text-charcoal hover:bg-charcoal/5"
+            }`}
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" className="size-6" aria-hidden="true">
+              {menuOpen ? (
+                <path d="M6 6l12 12M18 6L6 18" />
+              ) : (
+                <path d="M4 7h16M4 12h16M4 17h16" />
+              )}
+            </svg>
+          </button>
         </div>
       </div>
+      {menuOpen && (
+        <nav
+          id="site-menu"
+          aria-label="Site"
+          className="max-h-[calc(100svh-4rem)] overflow-y-auto border-t border-hairline bg-paper lg:hidden"
+        >
+          <ul className="mx-auto max-w-7xl px-5 py-3 sm:px-8">
+            {links.map((link) => (
+              <li key={link.label}>
+                <Link
+                  href={link.href}
+                  onClick={() => setMenuOpen(false)}
+                  className="block border-b border-hairline py-4 font-serif text-2xl text-midnight transition-colors hover:text-slate"
+                >
+                  {link.label}
+                </Link>
+              </li>
+            ))}
+            <li className="sm:hidden">
+              <Link
+                href={site.loginUrl}
+                onClick={() => setMenuOpen(false)}
+                className="block py-4 text-base font-semibold text-charcoal transition-colors hover:text-slate"
+              >
+                Sign In
+              </Link>
+            </li>
+          </ul>
+        </nav>
+      )}
     </header>
   );
 }
