@@ -8,12 +8,17 @@ import { SiteHeader } from "@/components/site-header";
 import { Eyebrow } from "@/components/ui/eyebrow";
 import { money, packageStartingPrices, services, startingPrice } from "@/lib/services";
 import { site } from "@/lib/site";
+import { breadcrumbJsonLd, shareMetadata } from "@/lib/seo";
+
+const title = "Real Estate Photography, Video & 3D Services";
+const description =
+  "Listing photography, video, drone, twilight, Matterport/Realsee and Zillow 3D tours, floor plans, and virtual staging for agents in central and west Sonoma County.";
 
 export const metadata: Metadata = {
-  title: "Real Estate Photography, Video & 3D Services",
-  description:
-    "Listing photography, video, drone, twilight, Matterport/Realsee and Zillow 3D tours, floor plans, and virtual staging for agents in central and west Sonoma County.",
+  title,
+  description,
   alternates: { canonical: "/services" },
+  ...shareMetadata(title, description, "/services"),
 };
 
 export default function ServicesPage() {
@@ -106,6 +111,7 @@ export default function ServicesPage() {
       </main>
       <ServiceCta />
       <SiteFooter />
+      <JsonLd data={breadcrumbJsonLd([{ name: "Services", path: "/services" }])} />
       <JsonLd
         data={{
           "@context": "https://schema.org",

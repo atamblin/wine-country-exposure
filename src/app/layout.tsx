@@ -60,6 +60,14 @@ const businessJsonLd = {
   image: `${site.url}/opengraph-image`,
   email: site.email,
   telephone: site.phoneE164,
+  // City-level location only: we travel to homes, so no street address (matches a service-area
+  // Google Business Profile with the address hidden).
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Santa Rosa",
+    addressRegion: "CA",
+    addressCountry: "US",
+  },
   areaServed: [...site.coreTowns, ...site.extendedTowns].map((town) => ({
     "@type": "City",
     name: `${town}, CA`,

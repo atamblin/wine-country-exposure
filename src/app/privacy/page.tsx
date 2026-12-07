@@ -2,11 +2,17 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { LegalPage, LegalSection } from "@/components/legal-page";
 import { site } from "@/lib/site";
+import { shareMetadata } from "@/lib/seo";
+
+const title = "Privacy Policy";
+const description =
+  `What information ${site.name} collects, how we use it, and the choices you have.`;
 
 export const metadata: Metadata = {
-  title: "Privacy Policy",
-  description: `What information ${site.name} collects, how we use it, and the choices you have.`,
+  title,
+  description,
   alternates: { canonical: "/privacy" },
+  ...shareMetadata(title, description, "/privacy"),
 };
 
 const email = <a href={`mailto:${site.email}`}>{site.email}</a>;

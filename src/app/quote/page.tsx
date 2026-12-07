@@ -1,14 +1,20 @@
 import type { Metadata } from "next";
+import { JsonLd } from "@/components/json-ld";
 import { QuoteBuilder } from "@/components/quote/quote-builder";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { Eyebrow } from "@/components/ui/eyebrow";
+import { breadcrumbJsonLd, shareMetadata } from "@/lib/seo";
+
+const title = "Get a quote";
+const description =
+  "Price your listing photography, video, aerials, and 3D tour in under a minute. Central and west Sonoma County.";
 
 export const metadata: Metadata = {
-  title: "Get a quote",
-  description:
-    "Price your listing photography, video, aerials, and 3D tour in under a minute. Central and west Sonoma County.",
+  title,
+  description,
   alternates: { canonical: "/quote" },
+  ...shareMetadata(title, description, "/quote"),
 };
 
 export default function QuotePage() {
@@ -32,6 +38,7 @@ export default function QuotePage() {
         </div>
       </main>
       <SiteFooter />
+      <JsonLd data={breadcrumbJsonLd([{ name: "Get a quote", path: "/quote" }])} />
     </>
   );
 }

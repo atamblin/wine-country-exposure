@@ -7,12 +7,17 @@ import { SiteHeader } from "@/components/site-header";
 import { Eyebrow } from "@/components/ui/eyebrow";
 import { faqGroups } from "@/lib/faqs";
 import { site } from "@/lib/site";
+import { breadcrumbJsonLd, shareMetadata } from "@/lib/seo";
+
+const title = "Real Estate Photography FAQ";
+const description =
+  "Answers for agents: pricing, booking, shoot prep, next-day delivery, drone rules near Sonoma County Airport, AB 723, and our service area.";
 
 export const metadata: Metadata = {
-  title: "Real Estate Photography FAQ",
-  description:
-    "Answers for agents: pricing, booking, shoot prep, next-day delivery, drone rules near Sonoma County Airport, AB 723, and our service area.",
+  title,
+  description,
   alternates: { canonical: "/faq" },
+  ...shareMetadata(title, description, "/faq"),
 };
 
 export default function FaqPage() {
@@ -79,6 +84,7 @@ export default function FaqPage() {
       <ServiceCta />
       <SiteFooter />
 
+      <JsonLd data={breadcrumbJsonLd([{ name: "FAQ", path: "/faq" }])} />
       <JsonLd
         data={{
           "@context": "https://schema.org",
