@@ -16,6 +16,7 @@ import {
   services,
   startingPrice,
 } from "@/lib/services";
+import { breadcrumbJsonLd, shareMetadata } from "@/lib/seo";
 import { site } from "@/lib/site";
 
 export const dynamicParams = false;
@@ -32,13 +33,7 @@ export async function generateMetadata({ params }: PageProps<"/services/[slug]">
     title: service.metaTitle,
     description: service.metaDescription,
     alternates: { canonical: `/services/${service.slug}` },
-    openGraph: {
-      type: "website",
-      siteName: site.name,
-      locale: "en_US",
-      title: `${service.metaTitle} | ${site.name}`,
-      description: service.metaDescription,
-    },
+    ...shareMetadata(service.metaTitle, service.metaDescription, `/services/${service.slug}`),
   };
 }
 
@@ -291,14 +286,10 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
         }}
       />
       <JsonLd
-        data={{
-          "@context": "https://schema.org",
-          "@type": "BreadcrumbList",
-          itemListElement: [
-            { "@type": "ListItem", position: 1, name: "Services", item: `${site.url}/services` },
-            { "@type": "ListItem", position: 2, name: service.shortName, item: url },
-          ],
-        }}
+        data={breadcrumbJsonLd([
+          { name: "Services", path: "/services" },
+          { name: service.shortName, path: `/services/${service.slug}` },
+        ])}
       />
       <JsonLd
         data={{

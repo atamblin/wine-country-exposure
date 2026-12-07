@@ -10,6 +10,7 @@ import { ButtonLink } from "@/components/ui/button";
 import { Eyebrow } from "@/components/ui/eyebrow";
 import { areas, getArea } from "@/lib/areas";
 import { getService, money, startingPrice } from "@/lib/services";
+import { breadcrumbJsonLd, shareMetadata } from "@/lib/seo";
 import { site } from "@/lib/site";
 
 export const dynamicParams = false;
@@ -26,13 +27,7 @@ export async function generateMetadata({ params }: PageProps<"/areas/[city]">): 
     title: area.metaTitle,
     description: area.metaDescription,
     alternates: { canonical: `/areas/${area.slug}` },
-    openGraph: {
-      type: "website",
-      siteName: site.name,
-      locale: "en_US",
-      title: `${area.metaTitle} | ${site.name}`,
-      description: area.metaDescription,
-    },
+    ...shareMetadata(area.metaTitle, area.metaDescription, `/areas/${area.slug}`),
   };
 }
 
@@ -244,16 +239,7 @@ export default async function AreaPage({ params }: PageProps<"/areas/[city]">) {
           areaServed: { "@type": "City", name: `${area.town}, CA` },
         }}
       />
-      <JsonLd
-        data={{
-          "@context": "https://schema.org",
-          "@type": "BreadcrumbList",
-          itemListElement: [
-            { "@type": "ListItem", position: 1, name: "Service area", item: `${site.url}/#service-area` },
-            { "@type": "ListItem", position: 2, name: area.town, item: url },
-          ],
-        }}
-      />
+      <JsonLd data={breadcrumbJsonLd([{ name: area.town, path: `/areas/${area.slug}` }])} />
       <JsonLd
         data={{
           "@context": "https://schema.org",
