@@ -70,7 +70,7 @@ export function SiteFooter() {
           </ul>
         </div>
         <div>
-          <h3 className="font-serif text-xl">Contact</h3>
+          <h2 className="font-serif text-xl">Contact</h2>
           <ul className="mt-4 space-y-2 text-sm text-stone">
             <li>
               <a className="hover:text-lime" href={site.phoneHref}>
@@ -110,11 +110,11 @@ export function SiteFooter() {
           </ul>
         </div>
         <div>
-          <h3 className="font-serif text-xl">Service area</h3>
+          <h2 className="font-serif text-xl">Service area</h2>
           <p className="mt-4 text-sm leading-7 text-stone">{site.serviceArea}</p>
         </div>
         <div className="md:col-span-3">
-          <h3 className="font-serif text-xl">Tags</h3>
+          <h2 className="font-serif text-xl">Tags</h2>
           <ul className="mt-4 flex flex-wrap gap-2">
             {tags.map(({ label, href }) => (
               <li key={label}>

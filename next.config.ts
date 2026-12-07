@@ -3,6 +3,12 @@ import type { NextConfig } from "next";
 import { site } from "./src/lib/site";
 
 const nextConfig: NextConfig = {
+  images: {
+    // AVIF is noticeably smaller than WebP at the same quality; browsers without it get WebP.
+    formats: ["image/avif", "image/webp"],
+    // 75 is the default for every photo; 85 is used only for the full-screen hero photos.
+    qualities: [75, 85],
+  },
   async redirects() {
     return [
       // Short, shareable booking link. Temporary (307) so browsers don't cache it and we can

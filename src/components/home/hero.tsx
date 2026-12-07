@@ -15,12 +15,18 @@ export function Hero() {
             key={photo.alt}
             data-hero-slide
             className={`absolute inset-0 ${index === 0 ? "" : "opacity-0"}`}
+            style={{ transform: "scale(1.12)" }}
           >
             <Image
               src={photo.src}
               alt={photo.alt}
               fill
-              sizes="100vw"
+              // The hero is 120% of the screen tall, zoomed 12%, and cropped to fill it. On anything
+              // narrower than very wide desktop screens the photo is drawn about 2.4 screen-heights
+              // wide, so ask for that much detail instead of just the screen width (which made
+              // phones get a small, blurry version).
+              sizes="(min-aspect-ratio: 213/100) 112vw, 239vh"
+              quality={85}
               placeholder="blur"
               preload={index === 0}
               className="object-cover"
@@ -35,30 +41,22 @@ export function Hero() {
 
       <div className="relative z-10 mx-auto max-w-4xl px-5 py-24 text-center [text-shadow:0_1px_14px_rgba(10,22,30,0.55)] sm:px-8">
         <p
-          data-reveal
-          data-hero-fade
           className="text-[13px] font-semibold tracking-[0.28em] text-lime uppercase"
         >
           Central &amp; west Sonoma County
         </p>
         <h1
-          data-reveal
-          data-hero-heading
           className="mt-6 font-serif text-5xl leading-[1.05] font-light tracking-tight sm:text-7xl lg:text-[5.5rem]"
         >
           Wine country listings, <em className="font-light italic">shot to sell.</em>
         </h1>
         <p
-          data-reveal
-          data-hero-fade
           className="mx-auto mt-7 max-w-xl text-base leading-8 text-white/85 sm:text-lg"
         >
           Photography, video, aerials, twilight, and 3D tours for real estate agents. Book
           online in minutes.
         </p>
         <div
-          data-reveal
-          data-hero-fade
           className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row"
         >
           <ButtonLink href={site.bookUrl} newTab size="lg">

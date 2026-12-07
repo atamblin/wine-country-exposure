@@ -3,10 +3,9 @@
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { SplitText } from "gsap/SplitText";
 import { useRef, type ReactNode } from "react";
 
-gsap.registerPlugin(useGSAP, ScrollTrigger, SplitText);
+gsap.registerPlugin(useGSAP, ScrollTrigger);
 
 const SLIDE_SECONDS = 6;
 
@@ -23,7 +22,8 @@ export function HomeMotion({ children }: { children: ReactNode }) {
 
       mm.add("(prefers-reduced-motion: no-preference)", () => {
         const slides = gsap.utils.toArray<HTMLElement>("[data-hero-slide]");
-        gsap.set(slides, { autoAlpha: 0, scale: 1.12 });
+        // The first photo stays visible from first paint (it is what Google measures); the rest start hidden.
+        gsap.set(slides.slice(1), { autoAlpha: 0 });
         let current = 0;
         let timer: gsap.core.Tween | undefined;
 
@@ -54,31 +54,8 @@ export function HomeMotion({ children }: { children: ReactNode }) {
           scrollTrigger: { trigger: "[data-hero]", start: "top top", end: "bottom top", scrub: true },
         });
 
-        const heading = document.querySelector<HTMLElement>("[data-hero-heading]");
-        if (heading) {
-          gsap.set(heading, { autoAlpha: 1 });
-          SplitText.create(heading, {
-            type: "lines",
-            mask: "lines",
-            autoSplit: true,
-            onSplit: (self) =>
-              gsap.from(self.lines, {
-                yPercent: 110,
-                duration: 1.1,
-                stagger: 0.12,
-                ease: "power4.out",
-                delay: 0.2,
-              }),
-          });
-        }
-
-        gsap.fromTo(
-          "[data-hero-fade]",
-          { autoAlpha: 0, y: 24 },
-          { autoAlpha: 1, y: 0, duration: 0.9, stagger: 0.12, delay: 0.6, ease: "power3.out" },
-        );
-
-        ScrollTrigger.batch("[data-reveal]:not([data-hero-heading]):not([data-hero-fade])", {
+        // Hero text is not animated: it shows on first paint so Google counts the page as loaded right away.
+        ScrollTrigger.batch("[data-reveal]", {
           start: "top 88%",
           once: true,
           onEnter: (batch) =>
