@@ -68,6 +68,10 @@ project environment variables.
 - Live today: GSAP homepage with photo wall and full-screen lightbox, brokerage list, AB 723 note,
   and the `/quote` estimator that hands off to the Aryeo order form.
 - Email (`adrian@` and `info@winecountryexposure.com`) is set up on Google Workspace.
+- Analytics: the site loads GA4 `G-M0LRZ8FMPM` directly (`src/components/google-analytics.tsx`,
+  production only). Aryeo loads Tag Manager `GTM-59MCMMJ6` (Aryeo admin > Integrations), whose only tag
+  sends to the same GA4 ID. Don't add GTM to the site too (double counting). GTM's "user-provided
+  data" setting is off on purpose (privacy page promises it isn't tied to identity).
 
 ## Open items
 
@@ -76,5 +80,5 @@ project environment variables.
 - Vercel only has `NEXT_PUBLIC_SITE_URL` and `NEXT_PUBLIC_ARYEO_ORDER_URL`. Add `ARYEO_API_KEY` and
   `ARYEO_ORDER_FORM_ID` (Production and Preview) before shipping any server route that calls Aryeo.
 - Optional: Resend so the quote emails itself (today "Email us this quote" opens the agent's mail app).
-- Not built yet: services/pricing/portfolio/about/contact pages, MDX blog, `/areas/[city]` SEO pages,
-  analytics (GA4 + Vercel Analytics), Google Business Profile.
+- Not built yet: pricing/portfolio/about/contact pages, MDX blog, area pages beyond Santa Rosa
+  (`/areas/[city]` exists), Vercel Analytics.
