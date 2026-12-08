@@ -4,12 +4,28 @@ import { site } from "@/lib/site";
 
 // Content for /faq. Prices are read from pricing.ts so they can't drift from the quote builder.
 
-export type FaqGroup = { id: string; title: string; faqs: { q: string; a: string }[] };
+// `list` shows as bullets after `a` (label in bold); `more` is a closing paragraph after the list.
+export type Faq = { q: string; a: string; list?: { label: string; detail: string }[]; more?: string };
+export type FaqGroup = { id: string; title: string; faqs: Faq[] };
+
+/** One plain-text answer, for structured data (Google, AI search). */
+export const faqText = (f: Faq) =>
+  [f.a, f.list?.map((item) => `${item.label} (${item.detail}).`).join(" "), f.more].filter(Boolean).join(" ");
 
 const from = (id: string) => {
   const pkg = packages.find((p) => p.id === id);
   if (!pkg) throw new Error(`Unknown package ${id}`);
   return money(priceFor(pkg.tiers, 0) ?? 0);
+};
+
+// A few words on what sets each package apart, for the pricing answer.
+const packageBlurbs: Record<string, string> = {
+  estate: "photos, a property description, and a property website",
+  reserve: "adds a cinematic video, a virtual twilight, and a custom domain",
+  "blank-canvas": "for vacant homes; adds a floor plan and virtual staging",
+  "reserve-3d": "adds a Matterport/Realsee 3D tour and floor plan",
+  "reserve-showcase": "adds a Zillow 3D tour and interactive floor plan",
+  "grand-reserve": "the full kit, with aerials, a 3D tour, and a floor plan",
 };
 
 const feeTowns = Object.entries(travelFees).filter(([, fee]) => fee > 0);
@@ -25,7 +41,9 @@ export const faqGroups: FaqGroup[] = [
       },
       {
         q: "How much does real estate photography cost?",
-        a: `Pricing is by square footage. For homes up to 3,000 sq ft, our Estate photo package starts at ${from("estate")} and Reserve (photos plus a cinematic video, virtual twilight, and custom domain) starts at ${from("reserve")}. Larger homes are priced in tiers, and the quote builder shows the exact total before you book.`,
+        a: "Pricing is by square footage. Starting prices for homes up to 3,000 sq ft:",
+        list: packages.map((p) => ({ label: `${p.name}: ${from(p.id)}`, detail: packageBlurbs[p.id] ?? p.summary })),
+        more: "Larger homes are priced in tiers, and the quote builder shows the exact total, including any travel fee, before you book.",
       },
       {
         q: "Which package should I choose?",

@@ -5,7 +5,7 @@ import { ServiceCta } from "@/components/services/service-cta";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { Eyebrow } from "@/components/ui/eyebrow";
-import { faqGroups } from "@/lib/faqs";
+import { faqGroups, faqText } from "@/lib/faqs";
 import { site } from "@/lib/site";
 import { breadcrumbJsonLd, shareMetadata } from "@/lib/seo";
 
@@ -68,6 +68,16 @@ export default function FaqPage() {
                       </span>
                     </summary>
                     <p className="mt-3 leading-7 text-slate">{faq.a}</p>
+                    {faq.list && (
+                      <ul className="mt-3 list-disc space-y-1 pl-5 leading-7 text-slate marker:text-charcoal/40">
+                        {faq.list.map((item) => (
+                          <li key={item.label}>
+                            <span className="font-semibold text-charcoal">{item.label}</span> ({item.detail})
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                    {faq.more && <p className="mt-3 leading-7 text-slate">{faq.more}</p>}
                   </details>
                 ))}
               </div>
@@ -94,7 +104,7 @@ export default function FaqPage() {
             .map((f) => ({
               "@type": "Question",
               name: f.q,
-              acceptedAnswer: { "@type": "Answer", text: f.a },
+              acceptedAnswer: { "@type": "Answer", text: faqText(f) },
             })),
         }}
       />
