@@ -22,7 +22,7 @@ function LogoSet({ hidden = false }: { hidden?: boolean }) {
         const size = logoSize(logo.width, logo.height);
         return (
           <li key={name} className="flex h-16 shrink-0 items-center">
-            <Image src={logo} alt={hidden ? "" : name} sizes="200px" style={{ width: size.width, height: "auto" }} />
+            <Image src={logo} alt={`${name} logo`} sizes="200px" style={{ width: size.width, height: "auto" }} />
           </li>
         );
       })}
