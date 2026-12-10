@@ -64,7 +64,7 @@ export function SiteHeader({ overlay = false }: SiteHeaderProps) {
         <Link href="/" className="relative -ml-2 block shrink-0" aria-label={site.name}>
           <Image
             src="/brand/wce-horizontal-primary.svg"
-            alt=""
+            alt={site.name}
             width={1760}
             height={555}
             preload
@@ -73,7 +73,7 @@ export function SiteHeader({ overlay = false }: SiteHeaderProps) {
           {overlay && (
             <Image
               src="/brand/wce-horizontal-reverse.svg"
-              alt=""
+              alt={site.name}
               width={1760}
               height={555}
               preload

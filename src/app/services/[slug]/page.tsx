@@ -246,7 +246,7 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
                   className="group flex items-center gap-4 rounded-lg border border-hairline bg-paper p-3 transition-shadow hover:shadow-[0_8px_30px_rgba(32,36,39,0.10)]"
                 >
                   <span className="relative size-20 shrink-0 overflow-hidden rounded-md bg-midnight">
-                    <Image src={r.hero.src} alt="" fill sizes="80px" className="object-cover" />
+                    <Image src={r.hero.src} alt={r.hero.alt} fill sizes="80px" className="object-cover" />
                   </span>
                   <span>
                     <span className="block font-semibold text-charcoal">{r.name}</span>
