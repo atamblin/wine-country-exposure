@@ -77,6 +77,16 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
                   {p}
                 </p>
               ))}
+              {service.moreLink && (
+                <p className="mt-5 max-w-xl">
+                  <Link
+                    href={service.moreLink.href}
+                    className="font-semibold text-midnight underline decoration-lime decoration-2 underline-offset-4"
+                  >
+                    {service.moreLink.label}
+                  </Link>
+                </p>
+              )}
               <div className="mt-8 flex flex-wrap items-center gap-3">
                 <ButtonLink href={site.bookUrl} newTab size="lg">
                   Book a Shoot

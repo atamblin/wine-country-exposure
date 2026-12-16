@@ -8,6 +8,7 @@ const pages: { path: string; priority: number; changeFrequency: "weekly" | "mont
   { path: "/", priority: 1, changeFrequency: "weekly" },
   { path: "/services", priority: 0.9, changeFrequency: "monthly" },
   ...services.map((s) => ({ path: `/services/${s.slug}`, priority: 0.8, changeFrequency: "monthly" as const })),
+  { path: "/services/realsee-3d-tours", priority: 0.8, changeFrequency: "monthly" },
   ...areas.map((a) => ({ path: `/areas/${a.slug}`, priority: 0.8, changeFrequency: "monthly" as const })),
   { path: "/quote", priority: 0.8, changeFrequency: "monthly" },
   { path: "/faq", priority: 0.6, changeFrequency: "monthly" },

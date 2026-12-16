@@ -71,6 +71,28 @@ export default function ServicesPage() {
               </li>
             ))}
           </ul>
+
+          <Link
+            href="/services/realsee-3d-tours"
+            className="group mt-5 flex flex-col gap-4 rounded-lg border border-lime bg-[#f7faea] p-6 transition-shadow hover:shadow-[0_8px_30px_rgba(32,36,39,0.10)] sm:flex-row sm:items-center sm:justify-between"
+          >
+            <span>
+              <span className="text-[11px] font-semibold tracking-[0.16em] text-slate uppercase">
+                New: beyond listings
+              </span>
+              <span className="mt-1 block text-lg font-semibold text-charcoal">Realsee LiDAR 3D Tours</span>
+              <span className="mt-1 block max-w-2xl text-sm leading-6 text-slate">
+                Laser-measured 3D tours, floor plans and Google Street View for homes, wineries, event venues,
+                hotels and commercial spaces.
+              </span>
+            </span>
+            <span className="flex items-center gap-2 text-xs font-semibold tracking-[0.16em] text-midnight uppercase">
+              See what it creates
+              <span aria-hidden="true" className="text-lime transition-transform group-hover:translate-x-1">
+                →
+              </span>
+            </span>
+          </Link>
         </div>
 
         <section className="border-t border-hairline bg-paper">
