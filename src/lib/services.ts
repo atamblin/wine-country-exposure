@@ -23,6 +23,8 @@ export type Service = {
   hero: Photo;
   /** A live 3D tour shown in place of the hero photo. */
   tourEmbed?: { src: string; title: string };
+  /** Optional link under the intro to a deeper page. */
+  moreLink?: { href: string; label: string };
   gallery: Photo[];
   /** What the agent receives. */
   includes: string[];
@@ -216,6 +218,10 @@ export const services: Service[] = [
     ],
     hero: servicePhotos.matterport,
     tourEmbed: { src: "https://realsee.ai/XN33E77R", title: "Realsee 3D tour of a home" },
+    moreLink: {
+      href: "/services/realsee-3d-tours",
+      label: "See everything our Realsee LiDAR scanner creates, for homes, wineries, venues and more →",
+    },
     gallery: [
       photos.diningTableBlue,
       photos.bedroomCornerWindows,
