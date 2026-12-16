@@ -14,9 +14,9 @@ import { breadcrumbJsonLd, shareMetadata } from "@/lib/seo";
 import { site } from "@/lib/site";
 
 const path = "/services/realsee-3d-tours";
-const title = "Realsee LiDAR 3D Tours in Sonoma County";
+const title = "LiDAR 3D Scanning & Realsee Tours, Sonoma County";
 const description =
-  "LiDAR-scanned 3D tours for homes, wineries, venues and hotels in Sonoma County. Dollhouse view, floor plans and Google Street View. Homes from $250.";
+  "LiDAR 3D scanning in Sonoma County: 3D tours for homes, wineries and venues, plus E57 point clouds and measured floor plans for architects and builders.";
 
 export const metadata: Metadata = {
   title,
@@ -168,7 +168,7 @@ const creations: Creation[] = [
   },
   {
     name: "Point cloud and CAD files",
-    body: "For builders, architects and designers: E57 and PLY point clouds and CAD-ready files of the existing space.",
+    body: "For builders, architects and designers: E57 and PLY point clouds and CAD-ready files of the existing space, quoted per project.",
     visual: (
       <div aria-hidden="true" className="absolute inset-0 bg-midnight">
         <svg viewBox="0 0 320 240" className="h-full w-full">
@@ -225,7 +225,31 @@ const audiences: { name: string; body: string; photo?: Photo }[] = [
   },
   { name: "Commercial leasing", body: "Show vacant offices, retail and industrial space to tenants remotely, with a measured floor plan." },
   { name: "Landmarks and museums", body: "Preserve a historic building, document a rebuild or open a space to people who can't visit." },
-  { name: "Builders and designers", body: "Capture existing conditions before a remodel, with point cloud and CAD files on request." },
+  {
+    name: "Architects, builders and designers",
+    body: "Existing-conditions scans before a remodel, with E57 point clouds and CAD-ready plans. See the technical details below.",
+  },
+];
+
+/* ------------------------------------------------------------------ */
+/* For architects, builders and other professionals                     */
+/* ------------------------------------------------------------------ */
+
+const proUses: [string, string][] = [
+  ["Existing conditions", "Scan a home or building before design starts, so you draw from measurements instead of a tape and a sketch."],
+  ["Remodels and additions", "Check wall positions, ceiling heights, openings and stair runs from your desk, without another site visit."],
+  ["Construction progress", "Scan at framing, rough-in and finish to keep a record of what's behind the walls and share progress with owners."],
+  ["Facilities and property managers", "A measured, walkable record of every room for planning, tenant improvements and maintenance."],
+  ["Insurance and pre-loss records", "A dated, room-by-room visual record of a property and its contents, kept online."],
+  ["Historic buildings", "Document a landmark or a fire rebuild in detail before work changes it."],
+];
+
+const proDeliverables: [string, string][] = [
+  ["Point cloud (quoted extra)", "E57 and PLY. E57 is the open standard that opens in Autodesk ReCap, Revit and AutoCAD, Rhino and most point cloud software."],
+  ["CAD-ready files (quoted extra)", "Drawings exported from the scan for your CAD workflow."],
+  ["Measured floor plan", "Generated from the laser data, with room names and dimensions."],
+  ["24K panoramas", "Up to 300 megapixels per scan spot, for close-up reference of finishes, fixtures and details."],
+  ["3D tour with measure tool", "A shareable link the whole team and the client can open in a browser, with point-to-point measuring."],
 ];
 
 const steps = [
@@ -269,6 +293,18 @@ const faqs = [
   },
   { q: "Do viewers need an app?", a: "No. The tour opens in any web browser on a phone, tablet or computer." },
   {
+    q: "Is this survey-grade scanning?",
+    a: "No. The Galois P4 is rated within about 10 mm (0.4 inch) at 0.1 to 15 meters, which is right for existing-conditions drawings, space planning and design reference. Work that needs a licensed survey, such as property lines or structural tolerances, still needs a surveyor or engineer.",
+  },
+  {
+    q: "What file formats do you deliver?",
+    a: "Every scan includes the 3D tour link and a measured floor plan. E57 and PLY point clouds and CAD-ready files are extras, priced in your project quote rather than in online booking. Tell us your software when you ask for a quote and we'll confirm the best format for it.",
+  },
+  {
+    q: "Can you scan an occupied building or an active job site?",
+    a: "Yes. The scanner is Class 1 eye safe and each spot takes about 16 seconds. We'll work around your schedule and keep people out of the frame where we can.",
+  },
+  {
     q: "Can the tour show on Google Maps?",
     a: "Yes. With the owner's okay, we can publish it to Google Street View so it appears with the business or property on Google.",
   },
@@ -311,7 +347,7 @@ export default function RealseePage() {
                 3D tours, <em className="italic">scanned with laser precision</em>
               </h1>
               <p className="mt-6 max-w-xl text-lg leading-8 text-slate">
-                We scan homes, wineries and event spaces with the Realsee Galois P4, a professional LiDAR scanner
+                We scan homes, wineries, event spaces and job sites with the Realsee Galois P4, a professional LiDAR scanner
                 with a high-resolution camera built in. It measures the space with a laser while it photographs it,
                 so the tour is sharp, true to scale and easy to walk through from any phone or computer.
               </p>
@@ -324,6 +360,14 @@ export default function RealseePage() {
                 </ButtonLink>
                 <span className="text-sm font-semibold text-charcoal sm:ml-2">Homes from {money(homeTourFrom)}</span>
               </div>
+              <p className="mt-6">
+                <a
+                  href="#professional"
+                  className="font-semibold text-midnight underline decoration-lime decoration-2 underline-offset-4"
+                >
+                  Architect, builder or designer? See point clouds and CAD files →
+                </a>
+              </p>
             </div>
             <div>
               <div className="relative aspect-[4/3] overflow-hidden rounded-lg bg-midnight">
@@ -395,6 +439,58 @@ export default function RealseePage() {
           </ul>
         </section>
 
+        {/* For architects and builders */}
+        <section id="professional" className="scroll-mt-24 border-y border-hairline bg-paper">
+          <div className="mx-auto max-w-7xl px-5 py-20 sm:px-8">
+            <div className="grid gap-14 lg:grid-cols-[1fr_1.1fr]">
+              <div>
+                <Eyebrow>For architects, builders and designers</Eyebrow>
+                <h2 className="mt-4 font-serif text-3xl text-midnight sm:text-4xl">
+                  Measured LiDAR scans <em className="italic">for design and construction</em>
+                </h2>
+                <p className="mt-4 leading-7 text-slate">
+                  The same scan that makes a 3D tour is also a laser-measured record of the space: walls, openings,
+                  ceilings and grades, captured at 125,600 points per second and accurate to about 0.4 inch at
+                  room distances. Point clouds and CAD files are priced per project, so send us the address and what you need
+                  and we&rsquo;ll quote the scan and the formats your office already uses.
+                </p>
+                <ul className="mt-8 grid gap-6 sm:grid-cols-2">
+                  {proUses.map(([name, body]) => (
+                    <li key={name}>
+                      <h3 className="font-semibold text-charcoal">{name}</h3>
+                      <p className="mt-1 text-sm leading-6 text-slate">{body}</p>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <div className="rounded-lg bg-midnight p-6 text-ivory sm:p-8">
+                <h3 className="text-sm font-semibold tracking-[0.18em] text-lime uppercase">What you can receive</h3>
+                <p className="mt-2 text-sm leading-6 text-stone">
+                  Professional scans are quoted per project, not booked online. Point cloud and CAD exports are
+                  priced in your quote.
+                </p>
+                <dl className="mt-4 divide-y divide-white/15">
+                  {proDeliverables.map(([name, body]) => (
+                    <div key={name} className="py-4">
+                      <dt className="font-semibold">{name}</dt>
+                      <dd className="mt-1 text-sm leading-6 text-stone">{body}</dd>
+                    </div>
+                  ))}
+                </dl>
+                <p className="mt-4 border-t border-white/15 pt-5 text-sm leading-6 text-stone">
+                  Design-grade, not survey-grade: rated within about 10 mm (0.4 inch) at 0.1 to 15 meters. Work
+                  that needs a licensed survey still needs a surveyor.
+                </p>
+                <div className="mt-6">
+                  <ButtonLink href={`mailto:${site.email}?subject=LiDAR%20scan%20quote`} size="lg">
+                    Request a project quote
+                  </ButtonLink>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
         {/* How it works */}
         <section className="relative overflow-hidden bg-midnight text-ivory">
           <div aria-hidden="true" className="contours-dark absolute inset-0 opacity-[0.06]" />
@@ -464,6 +560,18 @@ export default function RealseePage() {
                   </span>
                 </dt>
                 <dd className="shrink-0 text-sm font-semibold text-midnight">Custom quote</dd>
+              </div>
+              <div className="flex items-baseline justify-between gap-6 py-4">
+                <dt>
+                  <span className="font-semibold text-charcoal">Point clouds and CAD files</span>
+                  <span className="mt-1 block text-sm leading-6 text-slate">
+                    E57 and PLY point clouds and CAD-ready files for architects and builders.{" "}
+                    <a href="#professional" className="text-midnight underline decoration-lime decoration-2 underline-offset-4">
+                      Details
+                    </a>
+                  </span>
+                </dt>
+                <dd className="shrink-0 text-sm font-semibold text-midnight">Quoted per project</dd>
               </div>
               <div className="flex items-baseline justify-between gap-6 py-4">
                 <dt>
@@ -539,7 +647,7 @@ export default function RealseePage() {
           "@context": "https://schema.org",
           "@type": "Service",
           name: "Realsee LiDAR 3D Tours",
-          serviceType: "3D virtual tour",
+          serviceType: "LiDAR 3D scanning and virtual tours",
           description,
           url,
           provider: { "@type": "ProfessionalService", name: site.name, url: site.url, telephone: site.phoneE164 },
