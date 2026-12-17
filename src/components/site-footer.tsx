@@ -98,6 +98,11 @@ export function SiteFooter() {
               </Link>
             </li>
             <li>
+              <Link className="hover:text-lime" href="/photographers">
+                Join our team
+              </Link>
+            </li>
+            <li>
               <a className="hover:text-lime" href={site.loginUrl} target="_blank" rel="noreferrer">
                 Client sign in
               </a>
