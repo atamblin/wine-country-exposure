@@ -44,6 +44,12 @@ project environment variables.
 - `src/lib/photos.ts` and `src/assets/photos/`: optimized photos the site uses. `Photos - Homes/` and
   `Logo/` are Adrian's source files in Dropbox, not part of git.
 - `src/components/home/*`: homepage sections; `src/components/quote/quote-builder.tsx`: `/quote`.
+- `/photographers` (join-our-team page): form in `src/components/join/`, server action in
+  `src/app/photographers/actions.ts`. It posts to a Google Apps Script (`scripts/photographer-applications.gs`,
+  project "WCE Photographer Applications Script" in adrian.tamblin@'s Google account) that adds a row to the
+  Sheet "WCE Photographer Applications" and emails adrian.tamblin@ (not info@: Gmail hides self-sent mail to
+  an alias). URL lives in Vercel env `PHOTOGRAPHER_APPLY_WEBHOOK_URL`. To change the script, edit it there,
+  then Deploy > Manage deployments > edit > New version (URL stays the same).
 - `reference/design-brief.md`: visual direction (modeled on open-homes.com).
 - `reference/our-catalog.md`: our product names, packages, and prices as entered in Aryeo.
 - `reference/f8-catalog.md`: the F8 Media catalog our pricing was matched to.
