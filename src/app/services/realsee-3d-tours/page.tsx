@@ -25,7 +25,7 @@ export const metadata: Metadata = {
   ...shareMetadata(title, description, path),
 };
 
-const tourSrc = "https://realsee.ai/XN33E77R";
+const tourSrc = "https://realsee.ai/d4XXO79n";
 
 const lowest = (tiers: { price: number }[]) => Math.min(...tiers.map((t) => t.price));
 const tourAddon = addons.find((a) => a.id === "matterport")!;
@@ -373,14 +373,14 @@ export default function RealseePage() {
               <div className="relative aspect-[4/3] overflow-hidden rounded-lg bg-midnight">
                 <iframe
                   src={tourSrc}
-                  title="Realsee 3D tour of a home"
+                  title="Realsee LiDAR 3D tour scanned by Wine Country Exposure"
                   allow="fullscreen; xr-spatial-tracking; gyroscope; accelerometer"
                   allowFullScreen
                   className="absolute inset-0 h-full w-full border-0"
                 />
               </div>
               <p className="mt-3 flex flex-wrap items-center justify-between gap-2 text-sm text-slate">
-                <span>Try it: drag to look around, tap the floor to walk.</span>
+                <span>One of our own Galois P4 scans. Drag to look around, tap the floor to walk.</span>
                 <a href={tourSrc} target="_blank" rel="noopener" className="font-semibold text-midnight underline underline-offset-4">
                   Open full screen
                 </a>
