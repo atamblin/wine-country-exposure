@@ -67,7 +67,7 @@ export function QuoteBuilder() {
   )}`;
 
   return (
-    <div className="grid items-start gap-10 lg:grid-cols-[1fr_380px]">
+    <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-[1fr_380px]">
       <div className="space-y-10">
         <Step number={1} title="The property">
           <div className="grid gap-5 sm:grid-cols-2">
@@ -147,15 +147,18 @@ export function QuoteBuilder() {
                             : `${money(price)}${addon.unit ? ` / ${addon.unit}` : ""}`;
                       return (
                         <li key={addon.id} className={`flex items-center gap-4 px-4 py-3.5 ${isIncluded ? "opacity-55" : ""}`}>
-                          <div className="min-w-0 flex-1">
-                            <p className="font-semibold text-charcoal">{addon.name}</p>
-                            <p className="text-sm text-slate">{addon.summary}</p>
+                          {/* Phones: price sits under the description so the row fits the screen. */}
+                          <div className="flex min-w-0 flex-1 flex-col gap-1 sm:flex-row sm:items-center sm:gap-4">
+                            <div className="min-w-0 sm:flex-1">
+                              <p className="font-semibold text-charcoal">{addon.name}</p>
+                              <p className="text-sm text-slate">{addon.summary}</p>
+                            </div>
+                            <span className={`text-sm font-semibold whitespace-nowrap ${isIncluded ? "text-slate" : "text-midnight"}`}>
+                              {priceLabel}
+                            </span>
                           </div>
-                          <span className={`text-sm font-semibold whitespace-nowrap ${isIncluded ? "text-slate" : "text-midnight"}`}>
-                            {priceLabel}
-                          </span>
                           {isIncluded ? (
-                            <span className="w-[92px]" />
+                            <span className="hidden w-[92px] sm:block" />
                           ) : addon.unit ? (
                             <Stepper
                               label={addon.name}
@@ -163,7 +166,7 @@ export function QuoteBuilder() {
                               onChange={(value) => setQuantity(addon.id, value)}
                             />
                           ) : (
-                            <label className="flex w-[92px] justify-end">
+                            <label className="flex shrink-0 justify-end sm:w-[92px]">
                               <span className="sr-only">Add {addon.name}</span>
                               <input
                                 type="checkbox"
@@ -308,7 +311,7 @@ function Choice({
 function Stepper({ label, value, onChange }: { label: string; value: number; onChange: (value: number) => void }) {
   const button = "grid size-7 place-items-center rounded-full border border-hairline text-charcoal hover:border-charcoal disabled:opacity-30";
   return (
-    <div className="flex w-[92px] items-center justify-end gap-2">
+    <div className="flex w-[92px] shrink-0 items-center justify-end gap-2">
       <button type="button" aria-label={`Fewer ${label}`} disabled={value === 0} onClick={() => onChange(value - 1)} className={button}>
         −
       </button>
