@@ -6,11 +6,14 @@ import type { Photo } from "@/lib/photos";
 
 const SWIPE_PX = 50;
 
+/** `caption` is shown under the photo; without one, the alt text is used. */
+export type LightboxPhoto = Photo & { caption?: string };
+
 /**
  * Opens any descendant `[data-lightbox-index]` button full screen.
  * The index points into `photos`.
  */
-export function PhotoLightbox({ photos, children }: { photos: Photo[]; children: ReactNode }) {
+export function PhotoLightbox({ photos, children }: { photos: LightboxPhoto[]; children: ReactNode }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const touchX = useRef<number | null>(null);
   const [index, setIndex] = useState(0);
@@ -61,7 +64,7 @@ export function PhotoLightbox({ photos, children }: { photos: Photo[]; children:
             className="pointer-events-auto max-h-[calc(100%-2.5rem)] w-auto rounded-md object-contain"
           />
           <figcaption className="text-center text-sm text-ivory/70">
-            {photo.alt}{" "}
+            {photo.caption ?? photo.alt}{" "}
             <span className="whitespace-nowrap text-ivory/40">
               · {index + 1} / {photos.length}
             </span>
