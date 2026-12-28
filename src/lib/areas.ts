@@ -46,7 +46,7 @@ export const areas: Area[] = [
     ],
     hero: areaPhotos.santaRosa,
     gallery: [
-      photos.santaRosaHillsideViews,
+      areaPhotos.santaRosaHills,
       photos.kitchenDiningBeams,
       areaPhotos.santaRosaDrone,
     ],

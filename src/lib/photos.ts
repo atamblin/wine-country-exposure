@@ -2,6 +2,7 @@ import type { StaticImageData } from "next/image";
 // Source files live in Dropbox "Photos - Homes/WCE - PHOTOS/<folder>". These are resized copies.
 import areaSantaRosaAerial from "@/assets/photos/area-santa-rosa-aerial.jpg";
 import areaSantaRosaDrone from "@/assets/photos/area-santa-rosa-drone.jpg";
+import areaSantaRosaHills from "@/assets/photos/area-santa-rosa-hills.jpg";
 import areaSebastopolHero from "@/assets/photos/area-sebastopol-hero.jpg";
 import areaSebastopolBodegaHighway from "@/assets/photos/area-sebastopol-bodega-highway.jpg";
 import areaSebastopolDowntown from "@/assets/photos/area-sebastopol-downtown.jpg";
@@ -141,6 +142,10 @@ export const areaPhotos = {
   santaRosaDrone: {
     src: areaSantaRosaDrone,
     alt: "Drone view of the new Sonoma County courthouse in Santa Rosa with oak-covered hills beyond",
+  },
+  santaRosaHills: {
+    src: areaSantaRosaHills,
+    alt: "Aerial view of Fountaingrove in Santa Rosa being rebuilt after the 2017 fires, with golden hills beyond",
   },
   sebastopolHero: {
     src: areaSebastopolHero,
