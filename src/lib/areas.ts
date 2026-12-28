@@ -173,7 +173,7 @@ export const areas: Area[] = [
     faqs: [
       {
         q: "Is there a travel fee in Sebastopol?",
-        a: "No. Sebastopol and the areas around it, including Graton, Freestone, Ragle Ranch and the Laguna, are in our no travel fee area, along with Santa Rosa, Healdsburg, Windsor, Rohnert Park and Forestville.",
+        a: "No. There is no travel fee in Sebastopol, and that includes nearby Graton, Freestone, Ragle Ranch and the Laguna. Our other no travel fee towns are Santa Rosa, Healdsburg, Windsor, Rohnert Park and Forestville.",
       },
       {
         q: "Can you fly a drone over orchard and acreage properties?",
