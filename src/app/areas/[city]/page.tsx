@@ -27,7 +27,12 @@ export async function generateMetadata({ params }: PageProps<"/areas/[city]">): 
     title: area.metaTitle,
     description: area.metaDescription,
     alternates: { canonical: `/areas/${area.slug}` },
-    ...shareMetadata(area.metaTitle, area.metaDescription, `/areas/${area.slug}`),
+    ...shareMetadata(area.metaTitle, area.metaDescription, `/areas/${area.slug}`, {
+      url: area.hero.src.src,
+      width: area.hero.src.width,
+      height: area.hero.src.height,
+      alt: area.hero.alt,
+    }),
   };
 }
 
@@ -43,6 +48,7 @@ export default async function AreaPage({ params }: PageProps<"/areas/[city]">) {
   if (!area) notFound();
 
   const featured = area.featuredServices.map(getService).filter((s) => s !== undefined);
+  const otherAreas = areas.filter((a) => a.slug !== area.slug);
   const url = `${site.url}/areas/${area.slug}`;
   const travelFree = (site.coreTowns as readonly string[]).includes(area.town);
 
@@ -113,16 +119,48 @@ export default async function AreaPage({ params }: PageProps<"/areas/[city]">) {
           <div className="mx-auto max-w-7xl px-5 py-20 sm:px-8">
             <Eyebrow>Neighborhoods</Eyebrow>
             <h2 className="mt-5 max-w-2xl font-serif text-3xl text-midnight sm:text-4xl">
-              Every corner of {area.town}
+              {area.neighborhoodsHeading ?? `Every corner of ${area.town}`}
             </h2>
-            <ul className="mt-10 grid gap-x-10 gap-y-6 sm:grid-cols-2 lg:grid-cols-3">
+            <ul
+              className={`mt-10 grid gap-x-10 sm:grid-cols-2 ${
+                area.neighborhoods.some((n) => n.photo) ? "gap-y-12 lg:grid-cols-4 lg:gap-x-6" : "gap-y-6 lg:grid-cols-3"
+              }`}
+            >
               {area.neighborhoods.map((n) => (
-                <li key={n.name} className="border-t border-hairline pt-4">
+                <li key={n.name} className={n.photo ? "" : "border-t border-hairline pt-4"}>
+                  {n.photo && (
+                    <div className="relative mb-4 aspect-[3/2] overflow-hidden rounded-lg bg-midnight">
+                      <Image
+                        src={n.photo.src}
+                        alt={n.photo.alt}
+                        fill
+                        sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+                        placeholder="blur"
+                        className="object-cover"
+                      />
+                    </div>
+                  )}
                   <h3 className="font-semibold text-charcoal">{n.name}</h3>
                   <p className="mt-1 text-sm leading-6 text-slate">{n.note}</p>
                 </li>
               ))}
             </ul>
+            {otherAreas.length > 0 && (
+              <p className="mt-12 leading-7 text-slate">
+                {area.nearbyNote} See also:{" "}
+                {otherAreas.map((a, i) => (
+                  <span key={a.slug}>
+                    {i > 0 && ", "}
+                    <Link
+                      href={`/areas/${a.slug}`}
+                      className="font-semibold text-midnight underline decoration-lime decoration-2 underline-offset-4"
+                    >
+                      {a.town} real estate photography
+                    </Link>
+                  </span>
+                ))}
+              </p>
+            )}
           </div>
         </section>
 

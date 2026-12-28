@@ -2,6 +2,18 @@ import type { StaticImageData } from "next/image";
 // Source files live in Dropbox "Photos - Homes/WCE - PHOTOS/<folder>". These are resized copies.
 import areaSantaRosaAerial from "@/assets/photos/area-santa-rosa-aerial.jpg";
 import areaSantaRosaDrone from "@/assets/photos/area-santa-rosa-drone.jpg";
+import areaSebastopolHero from "@/assets/photos/area-sebastopol-hero.jpg";
+import areaSebastopolBodegaHighway from "@/assets/photos/area-sebastopol-bodega-highway.jpg";
+import areaSebastopolDowntown from "@/assets/photos/area-sebastopol-downtown.jpg";
+import areaSebastopolFlorence from "@/assets/photos/area-sebastopol-florence.jpg";
+import areaSebastopolBarlow from "@/assets/photos/area-sebastopol-barlow.jpg";
+import areaSebastopolWelcomeSign from "@/assets/photos/area-sebastopol-welcome-sign.jpg";
+import areaSebastopolRagle from "@/assets/photos/area-sebastopol-ragle.jpg";
+import areaSebastopolRoadsideSign from "@/assets/photos/area-sebastopol-roadside-sign.jpg";
+import areaSebastopolGraton from "@/assets/photos/area-sebastopol-graton.jpg";
+import areaSebastopolAerial from "@/assets/photos/area-sebastopol-aerial.jpg";
+import areaSebastopolVictorian from "@/assets/photos/area-sebastopol-victorian.jpg";
+import areaSebastopolFog from "@/assets/photos/area-sebastopol-fog.jpg";
 import bedroomCornerWindows from "@/assets/photos/bedroom-corner-windows.jpg";
 import bodegaBayAerial from "@/assets/photos/bodega-bay-aerial.jpg";
 import cloverdaleAerial from "@/assets/photos/cloverdale-aerial.jpg";
@@ -129,5 +141,53 @@ export const areaPhotos = {
   santaRosaDrone: {
     src: areaSantaRosaDrone,
     alt: "Drone view over central Santa Rosa and Highway 101 toward the Mayacamas foothills",
+  },
+  sebastopolHero: {
+    src: areaSebastopolHero,
+    alt: "Yellow bungalow with red steps and a jackrabbit sculpture in the front yard in Sebastopol",
+  },
+  sebastopolDowntown: {
+    src: areaSebastopolDowntown,
+    alt: "Aerial view of downtown Sebastopol with hills beyond",
+  },
+  sebastopolFlorence: {
+    src: areaSebastopolFlorence,
+    alt: "Green bungalow with a teal door and a recycled-metal superhero sculpture in Sebastopol",
+  },
+  sebastopolBarlow: {
+    src: areaSebastopolBarlow,
+    alt: "Aerial view of The Barlow market district in Sebastopol",
+  },
+  sebastopolWelcomeSign: {
+    src: areaSebastopolWelcomeSign,
+    alt: "Welcome to Sebastopol sign beside a gravel path and green grass",
+  },
+  sebastopolRagle: {
+    src: areaSebastopolRagle,
+    alt: "Aerial view of homes and green park fields near Ragle Ranch in Sebastopol",
+  },
+  sebastopolRoadsideSign: {
+    src: areaSebastopolRoadsideSign,
+    alt: "Welcome to Sebastopol sign in a golden field with a red building behind",
+  },
+  sebastopolGraton: {
+    src: areaSebastopolGraton,
+    alt: "Aerial view of the small town of Graton with homes, shops, and wooded hills",
+  },
+  sebastopolAerial: {
+    src: areaSebastopolAerial,
+    alt: "Aerial view over Sebastopol homes, a school, and tall trees toward open country",
+  },
+  sebastopolVictorian: {
+    src: areaSebastopolVictorian,
+    alt: "White Victorian cottage with a front porch and mature trees in Sebastopol",
+  },
+  sebastopolBodegaHighway: {
+    src: areaSebastopolBodegaHighway,
+    alt: "Pond, golden grass, and misty hills along Bodega Highway west of Sebastopol",
+  },
+  sebastopolFog: {
+    src: areaSebastopolFog,
+    alt: "Sun rays breaking through fog over wooded hills and a vineyard along Bodega Highway near Sebastopol",
   },
 } satisfies Record<string, Photo>;

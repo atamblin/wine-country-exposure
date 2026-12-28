@@ -11,11 +11,13 @@ const shareImage = {
   alt: `${site.name}: real estate photography, video, and 3D for Sonoma County`,
 };
 
+type ShareImage = { url: string; width: number; height: number; alt: string };
+
 /**
  * Link-preview titles for a page (iMessage, Facebook, LinkedIn, Slack, X). Without this, a page
  * inherits the homepage's preview title from the root layout.
  */
-export function shareMetadata(title: string, description: string, path: string): Metadata {
+export function shareMetadata(title: string, description: string, path: string, image: ShareImage = shareImage): Metadata {
   const fullTitle = `${title} | ${site.name}`;
   return {
     openGraph: {
@@ -25,13 +27,13 @@ export function shareMetadata(title: string, description: string, path: string):
       url: path,
       title: fullTitle,
       description,
-      images: [shareImage],
+      images: [image],
     },
     twitter: {
       card: "summary_large_image",
       title: fullTitle,
       description,
-      images: [shareImage],
+      images: [image],
     },
   };
 }
