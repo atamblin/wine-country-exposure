@@ -140,7 +140,7 @@ export const areaPhotos = {
   },
   santaRosaDrone: {
     src: areaSantaRosaDrone,
-    alt: "Drone view over central Santa Rosa and Highway 101 toward the Mayacamas foothills",
+    alt: "Drone view of the new Sonoma County courthouse in Santa Rosa with oak-covered hills beyond",
   },
   sebastopolHero: {
     src: areaSebastopolHero,
