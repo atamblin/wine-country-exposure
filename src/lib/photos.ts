@@ -67,7 +67,7 @@ export const photos = {
   familyRoomKitchen: p(familyRoomKitchen, "Family room with a white sectional open to the kitchen"),
   rusticGreatRoom: p(rusticGreatRoom, "Great room with reclaimed wood walls, a long dining table, and a kitchen"),
   hillsLake: p(hillsLakeAerial, "Aerial view over green hills, pastures, and a lake"),
-  backyardTwilight: p(santaRosaBackyardTwilight, "Santa Rosa home at twilight with a lit patio, fire pit, and garden"),
+  backyardTwilight: p(santaRosaBackyardTwilight, "Home at twilight with a lit patio, fire pit, and garden"),
   matterportDollhouse: p(matterportDollhouse, "3D dollhouse view of a home's floor plan"),
   kitchenDiningBeams: p(kitchenDiningBeams, "Kitchen and dining area with a wood beam and white oak floors"),
   oakmontAerial: p(oakmontAerialImg, "Aerial view of Oakmont in Santa Rosa with the Mayacamas Mountains beyond"),
